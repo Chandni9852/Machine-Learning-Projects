@@ -186,3 +186,266 @@ Distributed under the MIT License. See [LICENSE](https://github.com/shsarv/Machi
     <td align="center"><a href="https://github.com/shsarv"><img src="https://avatars2.githubusercontent.com/u/55739302?s=400&u=1e7714cb1cbe3437a527a877486c94611f0e7ab0&v=4" width="100px;" alt=""/><br /><sub><b>Sarvesh Sharma</b></sub></a><br /><a href="https://github.com/shsarv" title="github"><img src="https://img.shields.io/github/followers/shsarv?style=social"></a> <a href="https://twitter.com/sarveshroli/" title="twitter"><img src="https://img.shields.io/twitter/follow/sarveshroli?label=twitter&style=social"></a></td>
    <tr>
   <table>
+
+# 🛰️ Space Station AI Maintenance Assistant
+
+A full-stack AI-powered maintenance assistant web application for space stations, featuring YOLOv8 object detection for safety risk assessment and zone management.
+
+## 🚀 Features
+
+- **🔍 Risk Assessment**: Upload images for AI-powered object detection and fire risk analysis
+- **📍 Zone Locator**: Find safe zones for specific objects based on risk assessments
+- **🔄 Relocation Assistant**: Get intelligent suggestions for relocating critical safety equipment
+- **🔐 Authentication**: Login/Register UI (demo only)
+- **⚡ Real-time API**: FastAPI backend with comprehensive error handling
+- **📱 Responsive Design**: Modern Tailwind CSS interface optimized for all devices
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **React 18** with Vite
+- **Tailwind CSS** for styling
+- **React Router** for navigation
+- **Axios** for API communication
+- **Lucide React** for icons
+
+### Backend
+- **FastAPI** (Python) for API
+- **YOLOv8** (Ultralytics) for object detection
+- **OpenCV** and **PIL** for image processing
+- **Pydantic** for data validation
+- **CORS middleware** for frontend integration
+
+### AI/ML
+- **YOLOv8** model for object detection
+- Custom risk assessment algorithms
+- Zone safety evaluation logic
+
+## 📦 Project Structure
+
+```
+/workspace/
+├── frontend/                 # React frontend application
+│   ├── src/
+│   │   ├── components/       # Reusable components
+│   │   │   ├── Navbar.jsx
+│   │   │   └── Footer.jsx
+│   │   ├── pages/           # Page components
+│   │   │   ├── LandingPage.jsx
+│   │   │   ├── RiskPage.jsx
+│   │   │   ├── LocatorPage.jsx
+│   │   │   ├── RelocationPage.jsx
+│   │   │   └── AuthPage.jsx
+│   │   ├── config/          # Configuration
+│   │   │   └── api.js       # Axios setup and API functions
+│   │   ├── App.jsx          # Main app component
+│   │   └── index.css        # Tailwind CSS styles
+│   ├── .env                 # Environment variables
+│   └── package.json
+├── backend/                 # FastAPI backend application
+│   ├── main.py             # FastAPI app and routes
+│   ├── predict.py          # YOLO model and detection logic
+│   ├── requirements.txt    # Python dependencies
+│   ├── .env               # Backend environment variables
+│   └── best.pt            # YOLO model file (place here)
+└── README.md
+```
+
+## 🚀 Quick Start
+
+### Prerequisites
+- **Node.js** (v16 or higher)
+- **Python** (3.8 or higher)
+- **Git**
+
+### 1. Clone and Setup
+
+```bash
+# If not already in a Codespace, clone the repository
+git clone <your-repo-url>
+cd <your-repo-name>
+```
+
+### 2. Backend Setup
+
+```bash
+# Navigate to backend directory
+cd backend
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Place your YOLOv8 model file
+# Copy your best.pt file to the backend directory
+# If you don't have a custom model, the app will use YOLOv8n as fallback
+
+# Start the FastAPI server
+python main.py
+```
+
+The backend will start on `http://localhost:8000`
+
+### 3. Frontend Setup
+
+```bash
+# Navigate to frontend directory (in a new terminal)
+cd frontend
+
+# Install dependencies
+npm install
+
+# Update the API URL in .env file
+# Replace 'your-codespace-name' with your actual Codespace name
+# Example: VITE_API_BASE_URL=https://mycodespace-8000.app.github.dev
+echo "VITE_API_BASE_URL=https://your-codespace-name-8000.app.github.dev" > .env
+
+# Start the development server
+npm run dev
+```
+
+The frontend will start on `http://localhost:5173`
+
+### 4. GitHub Codespaces Setup
+
+If running in GitHub Codespaces:
+
+1. **Backend**: The FastAPI server will be accessible at `https://your-codespace-name-8000.app.github.dev`
+2. **Frontend**: The React app will be accessible at `https://your-codespace-name-5173.app.github.dev`
+3. **Update Environment**: Make sure to update the `VITE_API_BASE_URL` in `/frontend/.env` with your actual Codespace URL
+
+## 📡 API Endpoints
+
+### Health Check
+- `GET /api/ping` - Check API health status
+
+### Object Detection
+- `POST /api/predict` - Upload image for object detection and risk assessment
+  - **Body**: Form data with image file
+  - **Response**: Detection results, risk scores, recommendations
+
+### Zone Management
+- `POST /api/locator` - Get safe zones for object types
+  - **Body**: `{ "object_type": "fire_extinguisher" }`
+  - **Response**: Safe zone recommendations
+
+### Information
+- `GET /api/zones` - Get all available zones information
+- `GET /api/objects` - Get supported object types
+
+## 🎯 Usage Guide
+
+### 1. Risk Assessment
+1. Navigate to **Risk Assessment** page
+2. Upload an image (JPG, PNG, GIF)
+3. Click **Analyze Risk** to get:
+   - Detected objects with confidence scores
+   - Fire risk assessment
+   - Safety recommendations
+   - Inferred zone information
+
+### 2. Zone Locator
+1. Go to **Zone Locator** page
+2. Select an object type from dropdown
+3. Click **Find Safe Zones** to get:
+   - Ranked safe zones
+   - Risk scores for each zone
+   - Safety ratings and features
+   - Placement recommendations
+
+### 3. Relocation Assistant
+1. Visit **Relocation** page
+2. Select a critical object
+3. View relocation suggestions with:
+   - Current vs recommended zones
+   - Step-by-step relocation process
+   - Safety considerations
+
+## 🔧 Configuration
+
+### Environment Variables
+
+**Frontend (`/frontend/.env`)**:
+```env
+VITE_API_BASE_URL=https://your-codespace-name-8000.app.github.dev
+VITE_APP_NAME=Space Station Maintenance Assistant
+```
+
+**Backend (`/backend/.env`)**:
+```env
+PORT=8000
+ENVIRONMENT=development
+MODEL_PATH=best.pt
+DEBUG=True
+```
+
+### Customization
+
+**Adding New Object Types**:
+1. Update the supported objects list in `backend/main.py`
+2. Add safety requirements in `predict.py`
+3. Update risk assessment logic as needed
+
+**Modifying Risk Algorithms**:
+- Edit `SpaceStationDetector` class in `backend/predict.py`
+- Adjust risk multipliers and zone classifications
+- Update safety evaluation criteria
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+1. **Backend Connection Failed**
+   - Ensure FastAPI server is running on port 8000
+   - Check if Codespace URL is correct in frontend `.env`
+   - Verify CORS settings in backend
+
+2. **Image Upload Errors**
+   - Check file size (max 10MB)
+   - Ensure image format is supported (JPG, PNG, GIF)
+   - Verify backend has proper permissions
+
+3. **Model Loading Issues**
+   - Ensure `best.pt` is in the backend directory
+   - Check if YOLOv8 dependencies are installed
+   - Fallback model (YOLOv8n) will be used if custom model fails
+
+### Development Tips
+
+- **API Debugging**: Check browser console and network tab
+- **Backend Logs**: Monitor FastAPI server output for detailed error messages
+- **CORS Issues**: Ensure frontend origin is allowed in backend CORS settings
+
+## 🌟 Production Deployment
+
+### Frontend
+- Build: `npm run build`
+- Deploy to Vercel, Netlify, or similar
+- Update API URL for production backend
+
+### Backend
+- Deploy to Railway, Heroku, or cloud platforms
+- Set environment variables
+- Ensure model file is included in deployment
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🙏 Acknowledgments
+
+- **YOLOv8** by Ultralytics for object detection
+- **FastAPI** for the excellent Python web framework
+- **React** and **Tailwind CSS** for the frontend
+- **Lucide React** for beautiful icons
+
+---
+
+🚀 **Ready for Space Station Maintenance!** 🛰️
